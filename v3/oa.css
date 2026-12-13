@@ -1,0 +1,27 @@
+.oa2s{zoom:.96533;width:375px;background:#F3F4F8;padding-bottom:12px;margin-top:16px;font-family:'DBH',sans-serif}
+.oa2h{display:flex;align-items:center;justify-content:space-between;padding:8px 12px}
+.oa2h b{font-size:24px;line-height:28px;color:#404040;font-weight:700}
+.oa2h img{width:20px;height:20px;cursor:pointer}
+.oa2r{display:flex;gap:12px;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.oa2r::-webkit-scrollbar{display:none}
+.oa2{flex:none;width:165px;height:183px;box-sizing:border-box;background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;cursor:pointer}
+.oa2t{display:flex;align-items:center;gap:8px;height:32px}
+.oa2t .bu{position:relative;flex:none;width:32px;height:32px;border-radius:50%;overflow:hidden;border:.33px solid #E5E5E5;display:flex;align-items:center;justify-content:center}
+.oa2t .bu img{display:block}
+.oa2t p{margin:0;display:flex;flex-direction:column;white-space:nowrap}
+.oa2t p b{font-size:18px;line-height:22px;font-weight:500;color:#000;margin-bottom:-2px}
+.oa2t p small{font-size:14px;line-height:16px;color:#999}
+.oa2p{display:flex}
+.oa2p span{position:relative;width:47px;height:47px;overflow:hidden;border-radius:6px}
+.oa2p span img{position:absolute;width:auto;height:auto;max-width:none;display:block;object-fit:contain}
+.oa2p .more em{position:absolute;inset:0;background:rgba(0,0,0,.5);color:#fff;font-style:normal;font-weight:700;font-size:24px;line-height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.oa2l{display:block;height:0;border-top:.5px solid #E5E5E5}
+.oa2s2{display:flex;justify-content:space-between;align-items:center}
+.oa2s2 span{font-size:16px;line-height:16px;color:#666}
+.oa2s2 b{font-size:18px;line-height:20px;color:#444;font-weight:700}
+.oa2b{height:28px;width:100%;border:0;border-radius:48px;display:flex;align-items:center;justify-content:center;gap:4px;color:#fff;font-family:inherit;font-size:16px;font-weight:700;line-height:18px;background:linear-gradient(50.9deg,#2153D4 .6%,#2E6CF7 49%,#6EAFF7 100%);box-shadow:0 0 3px rgba(26,26,26,.04),0 2px 6px rgba(102,102,102,.16);cursor:pointer}
+.oa2b img{width:16px;height:16px;display:block}
+.oa2b span{padding-top:1px}
+
+.oa2p .pi{position:absolute;display:block}
+.oa2p .pi img{position:static;width:100%;height:100%;object-fit:cover}

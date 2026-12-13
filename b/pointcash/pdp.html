@@ -1,0 +1,366 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=375, viewport-fit=cover"><meta name="color-scheme" content="light"><style data-keep>html,body{background:#E9ECF2}.pcbg{display:inline-flex;align-items:center;height:18px;border-radius:5px;padding:0 6px 0 2px;gap:3px;flex:none;background:linear-gradient(100deg,#2F6BFF 0%,#48A6FF 54%,#FBDD09 54.3%,#F7B214 100%);font:italic 900 11.5px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.2px;white-space:nowrap}.pcbg img{width:14px!important;height:14px!important;display:block}.pcbg b{color:#fff;font-weight:900}.pcbg b.cs{color:#8A3A0C}.pcbg i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#FF6A4D,#E2306E);color:#fff;font:normal 900 13px/14px Arial,sans-serif;text-align:center;margin:0 -1px;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}</style>
+<title>รายละเอียดรีวอร์ด · Point+Cash prototype</title><script src="press.js"></script>
+<style>
+@font-face{font-family:'DBH';src:url(a/2851836b2c08a593535bcd307535f406.woff2) format('woff2');font-weight:300 500}
+@font-face{font-family:'DBH';src:url(a/766afbba5ba39f605e06326908e5b7bc.woff2) format('woff2');font-weight:600 900}
+*{box-sizing:border-box}html,body{margin:0;background:#E9ECF2}
+body{font-family:'DBH','IBM Plex Sans Thai',sans-serif;color:#262626;font-size:16px;line-height:1.3}
+button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inherit}
+.ph{width:375px;min-height:100vh;margin:0 auto;position:relative;background:#F3F4F8;overflow:hidden;box-shadow:0 0 24px rgba(0,0,0,.08)}
+.v{display:none;min-height:100vh;position:relative}.v.on{display:block}
+.blue{background:#2E6BF7;height:230px;position:absolute;left:0;right:0;top:0;border-radius:0 0 24px 24px}
+.sb{height:50px;overflow:hidden}.sb img{width:375px;display:block}
+.hd{height:54px;display:flex;align-items:center;gap:10px;padding:0 12px;position:relative}
+.cb{width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex:none}
+.hd .t{flex:1;color:#fff}.hd .t small{display:block;font-size:14px;opacity:.85;line-height:1}
+.hd .t b{display:flex;align-items:center;gap:4px;font-size:18px}.coin{width:16px;height:16px;flex:none}
+.wrap{position:relative;padding:6px 12px 150px;display:flex;flex-direction:column;gap:12px}
+.ban{width:351px;height:200px;border-radius:16px;display:block;object-fit:cover;box-shadow:0 4px 14px rgba(0,40,120,.18);background:#fff}
+.ban.sq{object-fit:contain;padding:14px;background:linear-gradient(160deg,#fff 55%,#FFF2CA)}
+.card{background:#fff;border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.ttl{font-weight:700;font-size:21px;line-height:1.2}.mer{font-size:16px;color:#737373;margin-top:-4px}
+.gh{font-size:17px;font-weight:700;margin-top:4px;display:flex;align-items:center;justify-content:space-between}
+.opt{border:1px solid #E5E5E5;background:#fff;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;width:100%;text-align:left}
+.opt.on{border:1.5px solid #0067FF;background:#F5FBFF}
+.opt.no{cursor:not-allowed;background:#FAFAFA}.opt.no .pr,.opt.no .pr .p{color:#A6A6A6}.opt.no .coin{filter:grayscale(1);opacity:.5}
+.opt .bd{flex:1;display:flex;flex-direction:column;gap:2px}
+.pr{display:flex;align-items:center;gap:5px;font-weight:700;font-size:22px;line-height:1.1}.pr .p{color:#0067FF}.pr .coin{width:20px;height:20px}
+.best{font-size:14px;color:#6B4300;background:#FFC700;border-radius:4px;padding:0 6px;margin-left:4px}
+.sub{font-size:15px;color:#737373}.short{font-size:15px;color:#E52836}
+.rd{width:20px;height:20px;border-radius:10px;border:1.5px solid #0067FF;flex:none;display:flex;align-items:center;justify-content:center}
+.opt.on .rd{background:#0067FF;border:0}.opt.no .rd{border-color:#D9D9D9;background:#F0F0F0}
+.info{display:flex;align-items:flex-start;gap:6px;background:#F3F4F8;border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.35;color:#003672}
+.info.warn{background:#FFF1F1;color:#B3121F}
+.row{display:flex;align-items:center;gap:6px;font-size:15px;color:#595959;border-top:1px solid #EEF0F4;padding-top:10px}
+.row .x{flex:1;white-space:nowrap}.lim{flex:none;background:#E8F1FF;color:#0067FF;border-radius:6px;padding:1px 8px;font-size:14px}
+.det{background:#fff;border-radius:16px;padding:14px 12px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:18px}
+.foot{position:fixed;left:50%;width:375px;margin-left:-187.5px;bottom:0;z-index:5;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.06);padding:12px 16px 26px;display:flex;align-items:center;gap:12px}
+.foot .sum small{display:block;font-size:15px;color:#737373}.foot .sum b{display:flex;align-items:center;gap:4px;font-size:20px;white-space:nowrap}
+.cta{flex:1;height:48px;border-radius:24px;background:linear-gradient(90deg,#2458DB 0%,#316FF7 55%,#66A7F7 100%);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;padding:0 18px;white-space:nowrap}
+.cta.off{background:#C9D3E6}.cta.ghost{background:#fff;color:#0067FF;box-shadow:inset 0 0 0 1.5px #0067FF}
+/* bottom sheet */
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:none}.dim.on{display:block}
+.sheet{position:fixed;left:50%;width:375px;margin-left:-187.5px;bottom:0;z-index:11;background:#F3F4F8;border-radius:20px 20px 0 0;padding:18px 16px 28px;transform:translateY(105%);transition:transform .28s ease;display:flex;flex-direction:column;gap:10px}
+.sheet.on{transform:none}.sheet h3{margin:0 0 4px;text-align:center;font-size:20px}
+.box{background:#fff;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.kv{display:flex;align-items:center;justify-content:space-between;font-size:17px}.kv b{display:flex;align-items:center;gap:4px}
+.pm{border:1.5px solid #0067FF;background:#F5FBFF;border-radius:8px;padding:9px 10px;display:flex;align-items:center;gap:8px;font-size:16px}
+.tmn{width:26px;height:16px;border-radius:3px;background:linear-gradient(90deg,#FF8A00,#E52836);display:inline-block;flex:none}
+/* PIN */
+.pin{background:#fff;text-align:center;padding-top:50px}
+.pin .logo{font-weight:800;font-size:34px;color:#0067FF;margin-top:40px;letter-spacing:.5px}
+.dots{display:flex;gap:16px;justify-content:center;margin:34px 0 20px}.dots i{width:13px;height:13px;border-radius:7px;background:#E3E6EC}.dots i.f{background:#0067FF}
+.keys{display:grid;grid-template-columns:repeat(3,64px);gap:16px 26px;justify-content:center;margin-top:30px}
+.keys button{width:64px;height:64px;border-radius:32px;border:1px solid #E3E6EC;font-size:26px}
+/* payment */
+.pay{background:#F3F4F8}.ptop{background:#fff;padding:0 12px}.ptop .hd{color:#262626}.ptop .cb{background:#F3F4F8}
+.chs{display:flex;gap:8px;overflow:hidden}.ch{flex:none;width:104px;border:1px solid #E5E5E5;border-radius:8px;padding:8px;font-size:13px;line-height:1.25;background:#fff;text-align:left}.ch.on{border:1.5px solid #FF8A00;background:#FFF8F0}
+.orange{width:100%;height:46px;border-radius:23px;background:#FF8A00;color:#fff;font-weight:700;font-size:19px}
+/* success */
+.ok{background:rgba(0,0,0,.04)}.rcpt{margin:56px 16px 0;background:#fff;border-radius:6px 6px 0 0;padding:18px 14px 22px;position:relative;text-align:center}
+.rcpt:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 6px 0,transparent 6px,#fff 6.5px) 0 0/12px 10px repeat-x}
+.rcpt .pi{width:92px;height:92px;border-radius:12px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.chk{position:absolute;left:50%;margin-left:28px;top:84px;width:28px;height:28px;border-radius:14px;background:#2FB463;border:3px solid #fff;display:flex;align-items:center;justify-content:center}
+.rcpt h2{margin:10px 0 2px;font-size:22px;color:#003672}.rcpt .nm{color:#0067FF;font-size:16px}
+.rl{display:flex;justify-content:space-between;font-size:15px;color:#595959;padding:5px 0}.rl b{color:#262626}
+.hr{border-top:1px solid #EEF0F4;margin:6px 0}
+.lnk{display:block;text-align:center;color:#0067FF;font-weight:700;font-size:18px;margin-top:14px;width:100%}
+/* my coupon */
+.wh{background:#fff}.tabs{display:flex;gap:18px;padding:0 16px;font-size:16px;border-bottom:1px solid #EEF0F4}.tabs span{padding:8px 0}.tabs .on{color:#0067FF;border-bottom:2px solid #0067FF;font-weight:700}
+.cpi{display:flex;gap:10px;background:#fff;border-radius:10px;padding:8px;margin:10px 12px 0;align-items:center}
+.cpi img{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none}.cpi .tx{flex:1;font-size:15px;line-height:1.25}.cpi .tx small{color:#8C8C8C;display:block}
+.use{border:1.5px solid #0067FF;color:#0067FF;border-radius:14px;padding:2px 14px;font-weight:700}
+.new{font-size:12px;color:#fff;background:#E52836;border-radius:4px;padding:0 5px;margin-left:4px}
+/* slide to use */
+.slide{position:relative;height:52px;border-radius:26px;background:#E8F1FF;overflow:hidden;font-weight:700;color:#0067FF;display:flex;align-items:center;justify-content:center;user-select:none;touch-action:none}
+.knob{position:absolute;left:4px;top:4px;width:44px;height:44px;border-radius:22px;background:#0067FF;display:flex;align-items:center;justify-content:center;cursor:grab}
+.code{font-size:28px;letter-spacing:3px;font-weight:800;color:#003672;text-align:center}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;border-radius:8px;padding:8px 14px;font-size:15px;z-index:30;display:none;max-width:320px;text-align:center}
+.reset{position:fixed;right:8px;top:8px;z-index:40;font-size:12px;color:#8C8C8C;background:#fff;border-radius:10px;padding:2px 8px;opacity:.7}
+
+/* commerce PDP (ODM / MKP / E-Voucher) */
+.sp{background:#fff;min-height:100vh;padding-bottom:110px}
+.hero{position:relative;width:375px;height:375px;background:#fff;overflow:hidden}.hero>img.main{width:100%;height:100%;object-fit:contain;display:block}
+.hero.ev>img.main{object-fit:cover}
+.hb{position:absolute;top:56px;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:#262626;z-index:2}
+.hcnt{position:absolute;right:12px;bottom:12px;border:1px solid #BFBFBF;background:rgba(255,255,255,.8);border-radius:6px;padding:0 8px;font-size:13px;color:#737373}
+.strip{position:absolute;left:0;bottom:0;height:36px}
+.sb2{position:absolute;left:0;right:0;top:0;height:50px;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 34px;font-weight:700;font-size:17px;color:#000;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0))}
+.pz1{padding:14px 16px 12px;border-bottom:8px solid #F3F4F8}
+.prc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.prc b{font-size:28px;font-weight:800;line-height:1.1}.prc b.r{color:#E52836}.prc s{color:#A6A6A6;font-size:16px}
+.off{background:#E52836;color:#fff;font-weight:700;font-size:14px;border-radius:3px;padding:0 5px}
+.pbk2{position:relative;display:inline-flex;align-items:stretch;align-self:flex-start;max-width:100%;height:22px;border-radius:2px;background:#EA332C;color:#fff!important;font-size:14px;font-weight:700;line-height:22px;white-space:nowrap;overflow:hidden;vertical-align:middle}.pbk2 .i{position:relative;flex:none;width:34.6px;background:#E81C24 url(data:image/png;base64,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) left center/auto 100% no-repeat;border-radius:2px 0 0 2px}.pbk2 .i svg{display:none}.pbk2 .i:after{content:"";position:absolute;right:-1px;top:3px;bottom:3px;border-right:1px dashed #fff}.pbk2:before{content:"";position:absolute;left:32.1px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 22px 0 #fff;z-index:1}.pbk2:after{content:"";position:absolute;right:-2.5px;top:8.5px;width:5px;height:5px;border-radius:50%;background:#fff}.pbk2{margin-top:6px}.pbk2 .t{padding:0 10px 0 6px}
+.nm2{font-size:20px;font-weight:700;line-height:1.3;margin-top:8px}.chip{display:inline-block;vertical-align:-3px;height:20px;margin-right:6px;border-radius:3px;background:#F7F7F7;padding:2px 4px}
+.sku{font-size:15px;color:#8C8C8C;margin-top:4px}
+.ln{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF0F4;font-size:16px}
+.ln small{display:block;font-size:14px;color:#8C8C8C}.grn{color:#2FB463}
+.chips{display:flex;gap:8px;padding:0 16px 14px}.chips span{background:#F3F4F8;border-radius:6px;padding:6px 14px;font-size:16px}.chips span.on{background:#E8F1FF;color:#0067FF;box-shadow:inset 0 0 0 1px #0067FF}
+.sect{padding:14px 16px;border-bottom:8px solid #F3F4F8}.sect h4{margin:0 0 10px;font-size:18px;display:flex;align-items:center;justify-content:space-between}
+.pcbox{border-radius:12px;background:linear-gradient(180deg,#EEF5FF,#fff);box-shadow:inset 0 0 0 1px #D0E4FD;padding:12px;display:flex;flex-direction:column;gap:8px}
+.rate{font-size:13px;font-weight:700;color:#003672;background:#FFC700;border-radius:4px;padding:1px 7px}
+.earn{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:8px solid #F3F4F8;font-weight:700;font-size:17px}
+.earn span{display:flex;align-items:center;gap:4px;background:linear-gradient(90deg,#2E6BF7,#5B8DFF);color:#fff;border-radius:14px;padding:2px 10px 2px 4px;font-size:16px}
+.store{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:8px solid #F3F4F8}.store img{width:52px;height:52px;border-radius:26px;border:1px solid #EEE;object-fit:contain;padding:6px;background:#fff}
+.store .o{margin-left:auto;border:1.5px solid #0067FF;color:#0067FF;border-radius:16px;padding:3px 12px;font-weight:700;font-size:15px}
+.promo{background:#FCF4E2;padding:12px 16px;font-size:15px}.promo b{display:block;font-size:17px;margin-bottom:4px}
+.cpnimg{display:block;width:375px}
+.foot2{position:fixed;left:50%;width:375px;margin-left:-187.5px;bottom:0;z-index:5;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.06);padding:10px 16px 24px;display:flex;flex-direction:column;gap:8px}
+.foot2 .row2{display:flex;gap:10px;align-items:center}.chat{width:48px;height:48px;border-radius:24px;box-shadow:inset 0 0 0 1.5px #0067FF;display:flex;align-items:center;justify-content:center;flex:none}
+.foot2 .sum2{display:flex;justify-content:space-between;font-size:15px;color:#595959}.foot2 .sum2 b{color:#262626;display:flex;align-items:center;gap:4px}
+
+.pcs{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;background:linear-gradient(100deg,#2E6BF7,#4C8DFF);color:#fff;text-align:left;box-shadow:0 3px 10px rgba(46,107,247,.28)}
+.pcs .pci{width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;flex:none}.pcs .pci .coin{width:22px;height:22px}
+.pcs .pct{flex:1;display:flex;flex-direction:column}.pcs .pct b{font-size:18px;line-height:1.15}.pcs .pct small{font-size:14px;opacity:.92}
+.pcs .pcg{flex:none;background:#FFC700;color:#003672;font-weight:700;border-radius:14px;padding:3px 10px;font-size:15px}
+.pcs.on{background:#E8F1FF;color:#003672;box-shadow:inset 0 0 0 1.5px #0067FF}.pcs.on .pcg{background:#fff;color:#0067FF;box-shadow:inset 0 0 0 1px #0067FF}
+.pcs.no{background:#F3F4F8;color:#595959;box-shadow:none}.pcs.no .pcg{background:#E3E6EC;color:#595959}
+
+.tg{width:52px;height:30px;border-radius:15px;background:#D9D9D9;position:relative;flex:none;transition:background .2s}.tg i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.tg.on{background:#2E52C9}.tg.on i{left:25px}
+.amt{display:flex;align-items:baseline;gap:6px;width:100%;border:1.5px solid #B9D2FB;background:#F5FBFF;border-radius:10px;padding:10px 12px;font-size:15px;color:#595959}.amt b{margin-left:auto;font-size:20px;color:#262626}.amt em{font-style:normal;font-size:20px;font-weight:700;color:#2E6BF7;margin-left:6px}
+</style></head>
+<body><div class="ph" id="app"></div><div class="toast" id="toast"></div>
+<script src="redeem.js"></script><script src="shop.js"></script>
+<script>
+(function(){
+var C=PC.C,S=PC.S,f=PC.f,I=PC.IMG;
+var q=new URLSearchParams(location.search),id=q.get('id')||'fries',R=C[id]||C.fries;
+var app=document.getElementById('app'),stack=[],sel=null,last=null;
+var CHK='<svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var BACK='<svg width="11" height="18" viewBox="0 0 11 18"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var X='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="#262626" stroke-width="2" stroke-linecap="round"/></svg>';
+var INFO='<svg width="16" height="16" viewBox="0 0 16 16" style="flex:none;margin-top:1px"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var coin='<img class="coin" src="'+I.coin+'" alt="">';
+function amt(o){return '<span class="p">'+f(o.p)+'</span>'+(o.c?'<span>+ ฿'+f(o.c)+'</span>':'');}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2200);}
+function header(dark,title,close){
+  return '<div class="sb"><img src="'+I.head+'" alt=""></div><div class="hd"><button class="cb" data-a="'+(close?'close':'back')+'" aria-label="'+(close?'ปิด':'ย้อนกลับ')+'" style="color:'+(dark?'#262626':'#fff')+'">'+(close?X:BACK)+'</button>'+
+   (title?'<div class="t" style="color:#262626;text-align:center;font-weight:700;font-size:19px">'+title+'</div><span style="width:36px"></span>':
+   '<div class="t"><small>อเมซพอยท์ของฉัน</small><b>'+coin+'<span>'+f(S.bal())+'</span> พอยท์</b></div><span style="width:36px"></span>')+'</div>';}
+function show(name,html,push){
+  var cur=document.querySelector('.v.on'),dir=push!==false?(cur?1:0):(cur&&cur.dataset.v!==name?-1:0);
+  return (window.PCVT||function(d,f){f();return Promise.resolve();})(dir,function(){show2(name,html,push);});
+}
+function show2(name,html,push){
+  var v=document.querySelector('.v[data-v="'+name+'"]');
+  if(!v){v=document.createElement('div');v.className='v';v.dataset.v=name;app.appendChild(v);}
+  var same=v.classList.contains('on'),y=window.scrollY;
+  v.innerHTML=html;document.querySelectorAll('.v').forEach(function(e){e.classList.toggle('on',e===v)});
+  if(push!==false)stack.push(name);window.scrollTo(0,same&&push===false?y:0);
+}
+function goBack(){closeSheet();if(stack.length>1){stack.pop();var n=stack[stack.length-1];render[n](false);}else history.length>1?history.back():(window.PCNAV||function(u){location.href=u})('rewards.html');}
+var render={};
+/* 02 · Rewards Detail */
+render.detail=function(push){
+  if(R.kind)return render.shop(push);
+  var bal=S.bal(),ok=R.opts.filter(function(o){return o.p<=bal});
+  if(!sel||sel.p>bal){sel=ok.filter(function(o){return o.best})[0]||ok[0]||null;}
+  var pts=R.opts.filter(function(o){return !o.c}),pc=R.opts.filter(function(o){return o.c});
+  function optHtml(o){var i=R.opts.indexOf(o),no=o.p>bal,on=sel===o,save=R.v-o.c-o.p/100;
+    var sub=no?'<div class="short">พอยท์ไม่พอ · ขาดอีก '+f(o.p-bal)+' พอยท์</div>':
+      (o.c?'<div class="sub">'+(save>0?'ถูกกว่าปกติ ฿'+f(Math.floor(save))+(o.best?' · คุ้มสุด':''):'ใช้พอยท์ช่วยจ่าย')+'</div>':'<div class="sub">ไม่ต้องจ่ายเงิน</div>');
+    return '<button class="opt'+(on?' on':'')+(no?' no':'')+'" data-o="'+i+'"'+(no?' aria-disabled="true"':'')+'><div class="bd"><div class="pr">'+coin+amt(o)+(o.best&&!no?'<span class="best">คุ้มสุด</span>':'')+'</div>'+sub+'</div><span class="rd">'+(on?CHK:'')+'</span></button>';}
+  var info=sel?(sel.c?'ตัดพอยท์และจ่าย ฿'+f(sel.c)+' ตอนกด แลกรีวอร์ด · ได้คูปองไปใช้ตามเงื่อนไข':'ตัดพอยท์ตอนกด แลกรีวอร์ด · ไม่ต้องจ่ายเงิน'):'';
+  var need=R.opts.reduce(function(m,o){return Math.min(m,o.p)},1e9);
+  var html='<div class="blue"></div><div style="position:relative">'+header(false)+'<div class="wrap">'+
+    '<img class="ban'+(R.banner?'':' sq')+'" src="'+(R.banner||R.img)+'" alt="">'+
+    '<div class="card"><div class="ttl">'+R.n+'</div><div class="mer">'+R.m+'</div>'+
+    (pts.length?'<div class="gh">ใช้พอยท์อย่างเดียว</div>'+pts.map(optHtml).join(''):'')+
+    (pc.length?'<div class="gh" style="display:flex;align-items:center;gap:8px"><span class=\"pcbg\"><img src=\"a/f4f0dce29ab3ce40fadfd5d6bb126581.png\" alt=\"\"><b>POINTS</b><i>+</i><b class=\"cs\">CASH</b></span><span>ใช้พอยท์ + จ่ายเพิ่ม</span></div>'+pc.map(optHtml).join(''):'')+
+    (sel?'<div class="info">'+INFO+'<span>'+info+'</span></div>':'<div class="info warn">'+INFO+'<span>พอยท์ยังไม่พอแลกรีวอร์ดนี้ · ต้องมีอย่างน้อย '+f(need)+' พอยท์ (ขาดอีก '+f(need-bal)+')</span></div>')+
+    '<div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="2" style="flex:none"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="x">1 ธ.ค. 2569 – 31 ธ.ค. 2569</span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none"><span>คงเหลือ '+(R.flash?'11':'1,000')+'</span><span style="width:100px;height:4px;border-radius:2px;background:'+(R.flash?'linear-gradient(90deg,#E52836 22%,#EEE 22%)':'#2FB463')+'"></span></span></div>'+
+    '<div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="2" style="flex:none"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/></svg><span class="x">รีวอร์ดนี้จำกัดการแลก 2 สิทธิ์</span><span class="lim">คงเหลือ <b>2</b> สิทธิ์</span></div>'+
+    '</div><div class="det"><span>รายละเอียดและเงื่อนไข</span><svg width="8" height="13" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5l-5 5" fill="none" stroke="#8C8C8C" stroke-width="1.8" stroke-linecap="round"/></svg></div>'+
+    '</div></div>'+
+    '<div class="foot">'+(sel?'<div class="sum"><small>ยอดที่ใช้</small><b>'+coin+amt(sel)+'</b></div><button class="cta" data-a="redeem">แลกรีวอร์ด</button>':
+      '<div class="sum"><small>พอยท์ของคุณ</small><b>'+coin+'<span class="p" style="color:#0067FF">'+f(bal)+'</span></b></div><button class="cta" data-a="earn">สะสมพอยท์เพิ่ม</button>')+'</div>';
+  show('detail',html,push);
+};
+
+/* ---------- commerce PDP: ODM (7-Eleven style) · MKP (Amaze Mall style) · E-Voucher ---------- */
+var CART='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2h11l2-7.7H6.6"/></svg>';
+var SHARE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7"/></svg>';
+function coinsI(){return '<svg width="22" height="15" viewBox="0 0 26 18"><g stroke="#B36B00" stroke-width=".8" fill="#F6C33A"><circle cx="7" cy="10" r="6"/><circle cx="19" cy="10" r="6"/><circle cx="13" cy="8" r="6.6"/></g></svg>';}
+render.shop=function(push){
+  var bal=S.bal(),k=R.kind,full={p:0,c:R.price,full:1};
+  var opts=[full].concat(R.pc.map(function(t){return {p:t.p,c:R.price-t.d,d:t.d};}));
+  if(!sel||(sel.p>bal))sel=full;
+  var off=R.was?Math.round((1-R.price/R.was)*100):0;
+  function optHtml(o,i){var no=o.p>bal,on=sel.p===o.p;
+    var main=o.full?'<span>จ่ายเต็ม ฿'+f(o.c)+'</span>':coin+'<span class="p">'+f(o.p)+'</span><span>+ ฿'+f(o.c)+'</span>';
+    var sub=o.full?'<div class="sub">ไม่ใช้พอยท์</div>':(no?'<div class="short">พอยท์ไม่พอ · ขาดอีก '+f(o.p-bal)+' พอยท์</div>':'<div class="sub" style="color:#2FB463;font-weight:700">ลดเพิ่ม ฿'+f(o.d)+' <span style="color:#8C8C8C;font-weight:400">(เรตปกติลดได้ ฿'+f(o.p/100)+')</span></div>');
+    return '<button class="opt'+(on?' on':'')+(no?' no':'')+'" data-so="'+i+'"'+(no?' aria-disabled="true"':'')+'><div class="bd"><div class="pr" style="font-size:20px">'+main+'</div>'+sub+'</div><span class="rd">'+(on?CHK:'')+'</span></button>';}
+  var hero='<div class="hero'+(k==='ev'?' ev':'')+'"><div class="sb2"><span>8:41</span><svg width="70" height="13" viewBox="0 0 70 13"><g fill="#000"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M30 4.5a10 10 0 0 1 13 0l-1.6 1.7a7.6 7.6 0 0 0-9.8 0zM33 7.8a5.6 5.6 0 0 1 7 0L36.5 11.5z"/><rect x="47" y="1" width="20" height="11" rx="3" fill="none" stroke="#000" stroke-width="1.2" opacity=".5"/><rect x="49" y="3" width="16" height="7" rx="1.5"/><rect x="68" y="4.5" width="1.6" height="4" rx=".8" opacity=".5"/></g></svg></div><img class="main" src="'+R.img+'" alt="">'+
+     '<button class="hb" data-a="back" aria-label="ย้อนกลับ" style="left:12px">'+BACK.replace('stroke="currentColor"','stroke="#262626"')+'</button>'+
+     '<button class="hb" aria-label="แชร์" style="right:60px">'+SHARE+'</button><button class="hb" data-a="cart" aria-label="รถเข็น" style="right:12px">'+CART+'</button>'+
+     (k!=='odm'?'<img class="strip" src="ev/mkpstrip.png" alt="ส่งฟรี คูปองร้านซูเปอร์คุ้ม ผ่อน 0%"'+(k==='ev'?' style="clip-path:inset(0 0 0 29%);left:-29%"':'')+'>':'')+'<span class="hcnt">1/'+(k==='odm'?3:5)+'</span></div>';
+  var best=opts.filter(function(o){return !o.full&&o.p<=bal;}).sort(function(a,b){return b.d-a.d;})[0],top=opts.filter(function(o){return !o.full;}).sort(function(a,b){return b.d-a.d;})[0];
+  var pcHtml='';
+  if(top){var can=!!best,o=best||top;
+    pcHtml='<button class="pcs'+(can?'':' no')+'" data-a="pcgo"><span class="pci">'+coin+'</span><span class="pct"><b>ใช้พอยท์ ลดเพิ่มสูงสุด ฿'+f(top.d)+'</b><small>'+(can?'เลือกจำนวนพอยท์ได้ที่หน้าชำระเงิน':'พอยท์ยังไม่พอ · ขาดอีก '+f(top.p-bal)+' พอยท์')+'</small></span><span class="pcg">ใช้เลย ›</span></button>';}
+  var price='<div class="pz1"><div class="prc"><b class="'+(R.was||k!=='odm'?'r':'')+'">฿'+f(R.price)+'.00</b>'+(R.was?'<s>฿'+f(R.was)+'.00</s><span class="off">-'+off+'%</span>':'')+'</div>'+
+     (R.pb?'<div><span class="pbk2"><span class="i">'+coinsI()+'</span><span class="t">พอยท์คืน ≈฿'+f(R.pb)+'</span></span></div>':'')+
+     pcHtml+'<div class="nm2"><img class="chip" src="'+R.bu.img+'" alt="'+R.bu.label+'">'+R.n+'</div><div class="sku">รหัสสินค้า '+R.sku+(k==='mkp'?' · 5.0 ★':'')+'</div></div>';
+  var info=k==='odm'?'<div class="ln"><svg width="30" height="24" viewBox="0 0 30 24"><rect x="2" y="6" width="16" height="11" rx="2" fill="#2E6BF7"/><circle cx="8" cy="19" r="3" fill="#2E6BF7"/><circle cx="22" cy="19" r="3" fill="#2E6BF7"/><path d="M18 9h5l4 5v4h-9z" fill="#2E6BF7"/></svg><div style="flex:1">ส่งทันทีจาก: '+R.bu.branch+'<small class="grn">เงื่อนไขการส่งฟรีเป็นไปตามการจัดส่งของร้านค้า</small></div><b class="grn">ส่งฟรี*</b></div>':
+     k==='mkp'?'<div class="ln"><svg width="24" height="26" viewBox="0 0 24 26"><path d="M12 1 22 5v7c0 6-4.5 11-10 13C6.5 23 2 18 2 12V5z" fill="#2E6BF7"/><path d="m7 13 3.5 3.5L17 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div style="flex:1"><b style="color:#2E6BF7">Amaze Certified</b><small>ของแท้ 100% · คืนสินค้าได้ภายใน 15 วัน* · รับพอยท์ทุกการซื้อ</small></div><span>›</span></div><div class="ln"><span style="font-size:20px">🚚</span><span>จะได้รับสินค้าภายใน <b>2-5 วัน</b></span></div>':
+     '<div class="sect"><h4>ข้อตกลงและเงื่อนไข</h4><div style="display:flex;flex-direction:column;gap:8px;color:#595959;font-size:15px"><span>⏱ E-Voucher มีอายุการใช้งาน 30 วันหลังจากวันที่ซื้อ</span><span>⊘ ไม่สามารถแก้ไข ยกเลิก หรือขอคืนเงินได้</span></div></div><div class="ln" style="border-bottom:8px solid #F3F4F8"><b style="flex:1">ขั้นตอนการให้บริการและวิธีใช้งาน</b><span>›</span></div>';
+  var chips=R.chips&&R.chips.length?'<div style="padding:12px 16px 8px;font-size:16px;color:#595959">ตัวเลือกสินค้า</div><div class="chips">'+R.chips.map(function(c,i){return '<span'+(i===0?' class="on"':'')+'>'+c+'</span>';}).join('')+'</div><div style="height:8px;background:#F3F4F8"></div>':'';
+  var cpn='<img class="cpnimg" src="ev/'+(k==='odm'?'cpn_odm':k==='mkp'?'cpn_mkp':'cpn_ev')+'.jpg" alt="คูปอง">';
+  var rest='<div class="earn">อเมซพอยท์ ที่จะได้รับ<span>'+coin+'+'+f(R.earn)+'</span></div>'+
+     '<div class="store"><img src="'+R.bu.logo+'" alt=""><div><b>'+R.bu.store+'</b><div style="color:#595959;font-size:15px">'+R.bu.branch+'</div></div><span class="o">ดูสินค้าในร้าน</span></div>'+
+     (R.promo?'<div class="promo"><b>โปรโมชั่นเมื่อสั่ง 7-Delivery บน Amaze App</b>[Only At] สินค้านี้มีจำหน่ายเฉพาะที่ 7-ELEVEN เท่านั้น</div>':'')+
+     '<div class="sect" style="border:0"><h4>รายละเอียดสินค้า</h4><div style="color:#595959;font-size:16px;line-height:1.5">'+R.desc+'</div></div>';
+  var foot='<div class="foot2"><div class="row2">'+(k!=='odm'?'<span class="chat">💬</span>':'')+'<button class="cta" data-a="cart">'+CART+'&nbsp; เพิ่มใส่รถเข็น</button></div></div>';
+  show('detail','<div class="sp">'+hero+price+info+chips+cpn+rest+'</div>'+foot,push);
+};
+
+/* Checkout (สั่งซื้อสินค้า) · same pattern as the live app: toggle "ใช้อเมซพอยท์" + enter amount */
+var CO={on:false,pts:0};
+function coRate(){return R.pc.length?20:100;}            // พอยท์ต่อ ฿1 · สินค้าร่วม Point+Cash ใช้พอยท์คุ้มกว่า (mock 20 = 5 เท่า)
+function coCap(){var bal=S.bal(),r=coRate(),byPrice=Math.floor(R.price*0.5)*r,cap=R.pc.length?Math.max.apply(null,R.pc.map(function(x){return x.p;})):byPrice;return Math.max(0,Math.floor(Math.min(bal,cap,byPrice)/100)*100);}
+function coSel(){var r=coRate(),p=CO.on?CO.pts:0,d=Math.floor(p/r*100)/100;sel={p:p,c:Math.round((R.price-d)*100)/100,d:d,full:!p};return sel;}
+function money(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+render.co=function(push){
+  var bal=S.bal(),r=coRate(),o=coSel(),boost=R.pc.length>0,was=R.was||R.price;
+  var addr=R.kind==='ev'?'<b>บัญชี Amaze ของฉัน</b><div style="color:#595959">รับ E-Voucher ทาง คูปองของฉัน</div>':'<b>คุณสมใจ ใจดี (ข้อมูลตัวอย่าง)</b><div style="color:#595959">99/1 ถนนตัวอย่าง แขวงตัวอย่าง กรุงเทพมหานคร 10000</div>';
+  var ship=R.kind==='odm'?'ส่งทันทีจาก '+R.bu.branch+' · ภายใน 1 ชม.':R.kind==='mkp'?'จัดส่งจาก Pathum Thani คุณจะได้รับภายใน 2-6 วัน':'ส่งรหัสเข้า คูปองของฉัน ทันทีหลังชำระ';
+  var pts='<div class="card" style="margin:10px 12px 0'+(boost?';box-shadow:inset 0 0 0 1.5px #D0E4FD':'')+'">'+
+    '<div style="display:flex;align-items:center;gap:10px"><img src="'+I.coin+'" style="width:34px;height:34px"><div style="flex:1"><b style="font-size:17px">ใช้อเมซพอยท์</b>'+(boost?' <span style="background:#2E6BF7;color:#fff;border-radius:4px;padding:0 6px;font-size:13px;font-weight:700">ใช้พอยท์ ลดเพิ่ม</span>':'')+
+    '<div style="font-size:14px;color:#8C8C8C">คุณมีทั้งหมด '+f(bal)+' พอยท์ = '+money(bal/100)+' บาท</div></div>'+
+    '<button class="tg'+(CO.on?' on':'')+'" data-a="ptoggle" aria-label="ใช้อเมซพอยท์"><i></i></button></div>'+
+    (boost&&!CO.on?'<div style="font-size:14px;color:#003672;background:#EEF5FF;border-radius:8px;padding:6px 10px">สินค้านี้ร่วม Point+Cash · 1,000 พอยท์ ลดได้ ฿50 (ปกติ ฿10) ลดเพิ่มสูงสุด ฿'+f(coCap()/r)+'</div>':'')+
+    (CO.on?'<button class="amt" data-a="pedit"><span>จำนวน</span><b>'+f(o.p)+'</b><span>พอยท์ =</span><em>'+money(o.d)+'</em><span>บาท</span></button>'+
+      (boost?'<div style="font-size:14px;color:#2FB463;font-weight:700">ได้มากกว่าใช้พอยท์ปกติ ฿'+money(o.d-o.p/100)+'</div>':''):'')+'</div>';
+  var save=(was-R.price)+o.d;
+  var html='<div style="min-height:100vh;background:#F3F4F8;padding-bottom:150px"><div style="background:#fff">'+header(true,'สั่งซื้อสินค้า')+'</div>'+
+   '<div class="card" style="margin:10px 12px 0;background:#F5FBFF;box-shadow:inset 0 0 0 1px #D0E4FD"><div style="display:flex;gap:8px;font-size:15px;line-height:1.35"><span style="color:#2E6BF7">📍</span><div style="flex:1">'+addr+'</div><span style="color:#2E6BF7">›</span></div></div>'+
+   '<div class="card" style="margin:10px 12px 0"><div style="display:flex;gap:10px;align-items:center"><img src="'+R.bu.logo+'" style="width:44px;height:44px;border-radius:22px;border:1px solid #EEE;object-fit:contain;padding:5px;background:#fff"><b>'+R.bu.store+'</b></div>'+
+    '<div style="display:flex;gap:10px"><img src="'+R.img+'" style="width:72px;height:72px;border-radius:8px;object-fit:cover;background:#fff;box-shadow:inset 0 0 0 1px #EEE"><div style="flex:1;font-size:15px;line-height:1.3">'+R.n+'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><b style="color:#E52836;font-size:18px">฿'+money(R.price)+'</b><span style="color:#595959">x1</span></div>'+(R.was?'<s style="color:#A6A6A6;font-size:13px">฿'+money(R.was)+'</s>':'')+'</div></div>'+
+    '<div class="rl" style="border-top:1px solid #EEF0F4;padding-top:10px"><span>คูปองร้านค้า</span><b style="color:#0067FF;font-weight:400">ใช้อยู่ 1 คูปอง ›</b></div>'+
+    '<div style="background:#F3F4F8;border-radius:8px;padding:8px 10px;font-size:14px"><div style="display:flex;justify-content:space-between"><b>'+(R.kind==='ev'?'ส่งทางออนไลน์':R.kind==='odm'?'ส่งทันที':'ส่งธรรมดาในประเทศ')+'</b><b class="grn">ฟรี</b></div><div class="grn">'+ship+'</div></div></div>'+
+   '<div class="card" style="margin:10px 12px 0"><div class="rl"><span style="color:#262626;font-weight:700">คูปองอเมซ</span><b style="color:#0067FF;font-weight:400">ใช้อยู่ 2 คูปอง ›</b></div></div>'+pts+
+   '<div class="card" style="margin:10px 12px 0"><div class="kv"><b style="font-weight:700">วิธีการชำระเงิน</b><span style="font-size:15px;color:#595959">ดูทั้งหมด ›</span></div><div class="pm"><i class="tmn"></i><span style="flex:1">ทรูมันนี่ วอลเล็ท</span><span class="rd" style="background:#0067FF;border:0">'+CHK+'</span></div></div>'+
+   '<div class="card" style="margin:10px 12px 0;gap:4px"><b style="font-size:17px">ข้อมูลการชำระเงิน</b><div class="rl"><span>รวมราคาสินค้า</span><b>฿'+money(was)+'</b></div>'+(R.was?'<div class="rl"><span>ส่วนลดสินค้า</span><b style="color:#E52836">-฿'+money(was-R.price)+'</b></div>':'')+
+     '<div class="rl"><span>ค่าจัดส่ง</span><b class="grn">ฟรี</b></div>'+(o.p?'<div class="rl"><span>ใช้ '+f(o.p)+' อเมซพอยท์</span><b style="color:#E52836">-฿'+money(o.d)+'</b></div>':'')+'</div>'+
+   '</div><div style="position:fixed;left:50%;width:375px;margin-left:-187.5px;bottom:0;z-index:5;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.06)">'+
+     (save>0?'<div style="background:#EEF5FF;color:#2E6BF7;padding:7px 16px;font-size:15px">🎉 คุณประหยัดไป <b>฿'+money(save)+'</b>'+(o.p&&boost?' · ใช้พอยท์ ลดเพิ่ม ฿'+money(o.d-o.p/100):'')+'</div>':'')+
+     '<div style="display:flex;align-items:center;gap:12px;padding:10px 16px 24px"><div style="flex:1"><div style="font-size:15px;font-weight:700">รวมยอดสั่งซื้อ</div><b style="color:#2E6BF7;font-size:24px">฿'+money(o.c)+'</b></div><button class="cta" data-a="placeorder" style="flex:none;padding:0 28px">สั่งซื้อสินค้า</button></div></div>';
+  show('co',html,push);
+};
+function openPtsSheet(){
+  var r=coRate(),cap=coCap(),o=coSel();
+  var h='<div class="box" style="background:#F5FBFF;box-shadow:inset 0 0 0 1px #D0E4FD"><div style="display:flex;align-items:center;gap:8px;font-size:15px"><span style="flex:1">จำนวน</span><b id="ptv" style="font-size:20px">'+f(o.p)+'</b><span>พอยท์ =</span>'+
+    '<input id="bin" type="text" inputmode="decimal" value="'+(o.d||'')+'" style="width:110px;border:1px solid #E3E6EC;border-radius:8px;padding:6px 8px;font:inherit;font-size:20px;font-weight:700;color:#2E6BF7;text-align:right"><span>บาท</span></div>'+
+    '<div style="text-align:right;font-size:13px;color:#8C8C8C">'+(R.pc.length?'สินค้านี้ 1,000 พอยท์ = ฿50 · ใช้ได้สูงสุด '+f(cap)+' พอยท์':'100 พอยท์ = ฿1 · ใช้ได้สูงสุด '+f(cap)+' พอยท์')+'</div></div><button class="cta" data-a="papply" style="flex:none">ตกลง</button>';
+  var sh=document.getElementById('sheet');sh.innerHTML=h;document.getElementById('dim').classList.add('on');requestAnimationFrame(function(){sh.classList.add('on')});
+  var bin=document.getElementById('bin');bin.focus();bin.oninput=function(){var v=parseFloat(bin.value)||0,p=Math.min(cap,Math.round(v*r));document.getElementById('ptv').textContent=f(p);};
+}
+/* 03A/03B · Confirm Redeem Bottom Sheet */
+function openSheet(){
+  var o=sel,h='<h3>'+(R.kind?'ยืนยันการสั่งซื้อ':'ยืนยันการแลกรีวอร์ด')+'</h3>'+(R.kind?'<div class="box"><div style="display:flex;gap:10px;align-items:center"><img src="'+R.img+'" style="width:44px;height:44px;border-radius:6px;object-fit:cover"><span style="font-size:15px;line-height:1.3">'+R.n+'</span></div></div>':'')+'<div class="box"><div class="kv"><span>ใช้อเมซพอยท์</span><b>'+coin+f(o.p)+'</b></div>'+
+    (o.c?'<div class="kv"><span>ชำระเงินเพิ่ม</span><b>฿'+f(o.c)+'</b></div>':'')+'</div>'+
+    (o.c?'<div class="box"><div class="kv"><b style="font-weight:700">วิธีชำระเงิน</b><span style="font-size:15px;color:#595959">ดูทั้งหมด ›</span></div><div class="pm"><i class="tmn"></i><span style="flex:1">ทรูมันนี่ วอลเล็ท</span><span class="rd" style="background:#0067FF;border:0">'+CHK+'</span></div></div>':'')+
+    (R.kind?'<div class="kv" style="padding:0 4px;color:#2FB463;font-weight:700"><span>ใช้พอยท์ ลดเพิ่ม</span><span>-฿'+f(o.d)+'</span></div>':'')+'<button class="cta" data-a="confirm" style="flex:none">'+(R.kind?'ชำระ ฿'+f(o.c)+' + ใช้ '+f(o.p)+' พอยท์':'แลก '+f(o.p)+' อเมซพอยท์'+(o.c?' + ฿'+f(o.c):''))+'</button>';
+  var sh=document.getElementById('sheet');sh.innerHTML=h;document.getElementById('dim').classList.add('on');requestAnimationFrame(function(){sh.classList.add('on')});
+}
+
+function openPcSheet(){
+  var bal=S.bal(),full={p:0,c:R.price,full:1},opts=[full].concat(R.pc.map(function(t){return {p:t.p,c:R.price-t.d,d:t.d};}));
+  var h='<h3>ใช้พอยท์ ลดเพิ่ม</h3><div style="text-align:center;font-size:14px;color:#595959;margin-top:-6px">คุณมี '+coin.replace('class="coin"','class="coin" style="width:14px;height:14px;vertical-align:-2px"')+' '+f(bal)+' พอยท์ · ใช้พอยท์คุ้มกว่าปกติ 5 เท่า</div>'+
+   opts.map(function(o,i){var no=o.p>bal,on=sel.p===o.p;
+     return '<button class="opt'+(on?' on':'')+(no?' no':'')+'" data-so="'+i+'"'+(no?' aria-disabled="true"':'')+'><div class="bd"><div class="pr" style="font-size:19px">'+(o.full?'<span>ไม่ใช้พอยท์ · จ่าย ฿'+f(o.c)+'</span>':coin+'<span class="p">'+f(o.p)+'</span><span>พอยท์ · จ่าย ฿'+f(o.c)+'</span>')+'</div>'+
+       (o.full?'':no?'<div class="short">พอยท์ไม่พอ · ขาดอีก '+f(o.p-bal)+' พอยท์</div>':'<div class="sub" style="color:#2FB463;font-weight:700">ลดเพิ่ม ฿'+f(o.d)+'</div>')+'</div><span class="rd">'+(on?CHK:'')+'</span></button>';}).join('');
+  var sh=document.getElementById('sheet');sh.innerHTML=h;document.getElementById('dim').classList.add('on');requestAnimationFrame(function(){sh.classList.add('on')});
+}
+function closeSheet(){var sh=document.getElementById('sheet');if(sh){sh.classList.remove('on');document.getElementById('dim').classList.remove('on');}}
+/* 04 · PIN */
+render.pin=function(push){var n=0;
+  show('pin','<div class="pin"><div style="position:absolute;left:12px;top:56px"><button class="cb" data-a="back" style="background:#F3F4F8;color:#262626" aria-label="ย้อนกลับ">'+BACK+'</button></div><div class="logo">Amaze</div><div style="font-weight:700;font-size:18px">กรอกรหัส PIN ของคุณ</div>'+
+   '<div class="dots">'+'<i></i>'.repeat(6)+'</div><div style="color:#0067FF;font-size:15px">ลืมรหัส PIN</div><div style="font-size:13px;color:#8C8C8C;margin-top:6px">Prototype: แตะปุ่มใดก็ได้ 6 ครั้ง</div>'+
+   '<div class="keys">'+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(k){return k===''?'<span></span>':'<button data-k="'+k+'">'+k+'</button>'}).join('')+'</div></div>',push).then(function(){
+  document.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var d=document.querySelectorAll('.dots i');
+    if(b.dataset.k==='⌫'){n=Math.max(0,n-1);d[n].classList.remove('f');return;}
+    if(n<6){d[n].classList.add('f');n++;} if(n===6)setTimeout(function(){sel.c?render.pay():finish();},260);};});
+});
+};
+/* 05A · Payment · TMN (Point + Cash only) */
+render.pay=function(push){var o=sel;
+  show('pay','<div class="pay"><div class="ptop">'+header(true,'ยืนยันการทำรายการ').replace('class="sb"','class="sb" style="margin:0 -12px"')+'</div>'+
+  '<div style="background:#fff;margin-top:8px;padding:12px 16px;font-size:16px"><div style="color:#8C8C8C;font-size:14px">ร้านค้า</div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><b style="color:#0067FF">A</b> Amaze Application</div></div>'+
+  '<div style="background:#fff;margin-top:8px;padding:12px 16px"><div style="color:#8C8C8C;font-size:14px">รายละเอียด</div><div style="display:flex;gap:10px;align-items:center;margin-top:6px"><img src="'+R.img+'" style="width:44px;height:44px;border-radius:6px;object-fit:cover"><span style="flex:1;font-size:15px">'+R.n+'<br><small style="color:#8C8C8C">ใช้ '+f(o.p)+' อเมซพอยท์ร่วมด้วย</small></span></div></div>'+
+  '<div style="background:#fff;margin-top:8px;padding:12px 16px;display:flex;justify-content:space-between;font-size:18px"><span>ยอดชำระ</span><b>฿'+f(o.c)+'.00</b></div>'+
+  '<div style="background:#fff;margin-top:8px;padding:12px 16px 16px"><div style="font-weight:700;margin-bottom:8px">ช่องทางชำระเงิน</div><div class="chs">'+
+   '<button class="ch on" data-ch="w"><i class="tmn"></i><br>วอลเล็ท<br><small style="color:#2FB463">ยอดเงินพอ</small></button><button class="ch" data-ch="n">Ascend Pay<br>Next Extra<br><small style="color:#8C8C8C">ใช้ก่อน จ่ายทีหลัง</small></button><button class="ch" data-ch="c">บัตรเครดิต<br>/เดบิต<br><small style="color:#8C8C8C">Visa · Master</small></button></div></div>'+
+  '<div style="padding:16px"><button class="orange" data-a="paid">ชำระเงิน ฿'+f(o.c)+'</button></div></div>',push).then(function(){
+  document.querySelectorAll('[data-ch]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-ch]').forEach(function(x){x.classList.toggle('on',x===b)});};});
+});
+};
+function finish(){var o=sel,ref='AMZ-'+String(Date.now()).slice(-8);S.spend(o.p);
+  last={id:id,kind:R.kind||'',n:R.n,img:R.img,p:o.p,c:o.c,d:o.d||0,ref:ref,t:new Date().toLocaleString('th-TH',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}),used:false};if(!R.kind||R.kind==='ev')S.add(last);
+  stack=['detail'];render.ok();}
+/* 06A/06B · Redeem Success */
+render.ok=function(push){var o=last;
+  show('ok','<div class="ok" style="min-height:100vh;position:relative"><button class="cb" data-a="close" style="position:absolute;right:16px;top:14px;background:#fff;z-index:3" aria-label="ปิด">'+X+'</button>'+
+  '<div class="rcpt"><img class="pi" src="'+o.img+'" alt=""><span class="chk">'+CHK+'</span><h2>'+(o.kind==='ev'?'ซื้อ E-Voucher สำเร็จ':o.kind?'สั่งซื้อสำเร็จ':'แลกรีวอร์ดสำเร็จ')+'</h2><div class="nm">'+o.n+'</div><div class="hr" style="margin-top:14px"></div>'+
+  '<div class="rl"><span>วันที่ทำรายการ</span><b>'+o.t+'</b></div><div class="hr"></div>'+
+  '<div class="rl"><span>อเมซพอยท์ที่ใช้</span><b>'+f(o.p)+'</b></div><div class="rl"><span>อเมซพอยท์คงเหลือ</span><b>'+f(S.bal())+'</b></div>'+
+  (o.d?'<div class="rl"><span>ใช้พอยท์ ลดเพิ่ม</span><b style="color:#2FB463">-฿'+f(o.d)+'</b></div>':'')+(o.c?'<div class="hr"></div><div class="rl"><span>'+(o.kind?'ยอดที่ชำระ':'เงินที่ชำระเพิ่ม')+'</span><b>฿'+f(o.c)+'.00</b></div><div class="rl"><span>ช่องทางการชำระ</span><b>ทรูมันนี่</b></div>':'')+
+  '<div class="hr"></div><div class="rl"><span>รหัสอ้างอิง</span><b>'+o.ref+'</b></div></div>'+
+  (o.kind&&o.kind!=='ev'?'<div style="position:fixed;left:50%;width:375px;margin-left:-187.5px;bottom:0;background:#fff;padding:14px 16px 26px"><button class="cta" data-a="home" style="width:100%">กลับหน้าแรก</button><button class="lnk" data-a="orders">ดูคำสั่งซื้อ</button></div></div>':'<div style="position:fixed;left:50%;width:375px;margin-left:-187.5px;bottom:0;background:#fff;padding:14px 16px 26px"><button class="cta" data-a="later" style="width:100%">ใช้ภายหลัง</button><button class="lnk" data-a="usenow">ใช้เลยตอนนี้</button></div></div>'),push);
+};
+/* 07 · My Coupon */
+render.myc=function(push){var l=S.coupons();
+  var items=l.map(function(c,i){return '<div class="cpi"><img src="'+c.img+'" alt=""><div class="tx"><b>'+c.n+'</b>'+(i===0&&!c.used?'<span class="new">ใหม่</span>':'')+'<small>'+(c.c?'ใช้ '+f(c.p)+' พอยท์ + ฿'+f(c.c):'ใช้ '+f(c.p)+' พอยท์')+' · หมดอายุ 31 ธ.ค. 69</small></div><button class="use" data-cp="'+i+'">'+(c.used?'ใช้แล้ว':'ใช้')+'</button></div>';}).join('');
+  show('myc','<div class="wh" style="min-height:100vh;background:#F3F4F8"><div style="background:#fff">'+header(true,'คูปองของฉัน')+'<div class="tabs"><span>ทั้งหมด</span><span class="on">รีวอร์ด</span><span>คูปองสมาชิกใหม่</span><span>คูปองเมซ</span></div></div>'+
+  (items||'<div style="text-align:center;color:#8C8C8C;padding:40px">ยังไม่มีรีวอร์ดที่แลกไว้</div>')+
+  '<div style="position:fixed;left:50%;width:375px;margin-left:-187.5px;bottom:0;background:#fff;padding:14px 16px 26px"><button class="cta" data-a="more" style="width:100%">รีวอร์ดเพิ่มเติม</button></div></div>',push).then(function(){
+  document.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){last=S.coupons()[+b.dataset.cp];render.cd();};});
+});
+};
+/* 08A/08B · Coupon Detail + 09 slide to use */
+render.cd=function(push){var o=last;
+  show('cd','<div style="min-height:100vh;background:#F3F4F8"><div style="background:#fff">'+header(true,'รายละเอียด')+'</div><div class="wrap" style="padding-bottom:120px">'+
+  '<img class="ban'+(C[o.id]&&C[o.id].banner?'':' sq')+'" src="'+((C[o.id]&&C[o.id].banner)||o.img)+'" alt="">'+
+  '<div class="card"><div class="ttl">'+o.n+'</div><div class="mer">'+(C[o.id]?C[o.id].m:'')+'</div><div class="row"><span class="x">ใช้ได้ถึง 31 ธ.ค. 2569</span></div></div>'+
+  '<div class="card"><b style="font-size:18px">รายละเอียด</b><ul style="margin:0;padding-left:18px;color:#595959;font-size:15px"><li>แสดงคูปองนี้ที่หน้าร้านก่อนชำระเงิน</li><li>ใช้ได้ 1 ครั้งต่อ 1 คูปอง</li><li>ไม่สามารถแลกเปลี่ยนเป็นเงินสดได้</li></ul></div>'+
+  '<div class="card"><div class="gh" style="margin:0">รายละเอียดการแลกรีวอร์ด'+(o.c?'<span class="best" style="background:#D0E4FD;color:#003672">พอยท์ + เงิน</span>':'')+'</div>'+
+   '<div class="rl"><span>ใช้อเมซพอยท์</span><b>'+f(o.p)+'</b></div>'+(o.c?'<div class="rl"><span>จ่ายเพิ่ม</span><b>฿'+f(o.c)+'.00</b></div><div class="rl"><span>วิธีชำระ</span><b>ทรูมันนี่ วอลเล็ท</b></div>':'')+
+   '<div class="rl"><span>วันที่</span><b>'+o.t+'</b></div><div class="rl"><span>อ้างอิง</span><b>'+o.ref+'</b></div></div>'+
+  '</div><div style="position:fixed;left:50%;width:375px;margin-left:-187.5px;bottom:0;background:#fff;padding:14px 16px 26px" id="usebar">'+
+  (o.used?'<div class="code">'+o.ref.slice(-6)+'</div><div style="text-align:center;color:#2FB463;font-weight:700">ใช้คูปองแล้ว · แสดงรหัสนี้กับพนักงาน</div>':
+   '<div class="slide" id="slide">เลื่อนเพื่อใช้คูปอง<span class="knob" id="knob"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l5 5-5 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>')+'</div></div>',push).then(function(){
+  var k=document.getElementById('knob');if(!k)return;var sl=document.getElementById('slide'),x0=null,max=sl.clientWidth-52;
+  k.onpointerdown=function(e){x0=e.clientX;k.setPointerCapture(e.pointerId);};
+  k.onpointermove=function(e){if(x0==null)return;var d=Math.max(0,Math.min(max,e.clientX-x0));k.style.left=(4+d)+'px';};
+  k.onpointerup=function(e){if(x0==null)return;var d=e.clientX-x0;x0=null;if(d>max*.8){o.used=true;var l=S.coupons();l.forEach(function(c){if(c.ref===o.ref)c.used=true});try{sessionStorage.setItem('pc_cp',JSON.stringify(l))}catch(_){} render.cd(false);}else k.style.left='4px';};
+});
+};
+app.insertAdjacentHTML('afterend','<div class="dim" id="dim"></div><div class="sheet" id="sheet"></div>');
+document.addEventListener('click',function(e){
+  var o=e.target.closest('[data-o]');if(o){var op=R.opts[+o.dataset.o];if(op.p>S.bal()){toast('พอยท์ไม่พอสำหรับตัวเลือกนี้ · ขาดอีก '+f(op.p-S.bal())+' พอยท์');return;}sel=op;render.detail(false);return;}
+  var so=e.target.closest('[data-so]');if(so){var bal=S.bal(),i2=+so.dataset.so,t2=i2?R.pc[i2-1]:null,o2=t2?{p:t2.p,c:R.price-t2.d,d:t2.d}:{p:0,c:R.price,full:1};if(o2.p>bal){toast('พอยท์ไม่พอสำหรับตัวเลือกนี้ · ขาดอีก '+f(o2.p-bal)+' พอยท์');return;}sel=o2;closeSheet();render.shop(false);return;}
+  var a=e.target.closest('[data-a]');if(!a)return;var k=a.dataset.a;
+  if(k==='cart'){CO={on:false,pts:0};toast('เพิ่มลงรถเข็นแล้ว · ไปหน้าสั่งซื้อ');return render.co();}
+  if(k==='pcgo'){CO={on:true,pts:0};CO.pts=coCap();if(!CO.pts)CO.on=false;return render.co();}
+  if(k==='ptoggle'){CO.on=!CO.on;if(CO.on&&!CO.pts)CO.pts=coCap();if(CO.on&&!CO.pts){CO.on=false;toast('พอยท์ไม่พอใช้กับคำสั่งซื้อนี้');}return render.co(false);}
+  if(k==='pedit')return openPtsSheet();
+  if(k==='papply'){var v=parseFloat(document.getElementById('bin').value)||0;CO.pts=Math.min(coCap(),Math.round(v*coRate()));CO.on=CO.pts>0;closeSheet();return render.co(false);}
+  if(k==='placeorder'){coSel();return render.pin();}
+  if(k==='buy')return openSheet();
+  if(k==='pcsheet')return openPcSheet();
+  if(k==='orders')return toast('หน้า คำสั่งซื้อ ยังไม่อยู่ใน prototype');
+  if(k==='home'){try{if(window.parent!==window&&parent.PCCLOSE)return parent.PCCLOSE();}catch(_){}location.href='../index.html';return;}
+  if(k==='back')return goBack();
+  if(k==='close'){if(R.kind){try{if(window.parent!==window&&parent.PCCLOSE)return parent.PCCLOSE();}catch(_){}} (window.PCNAV||function(u){location.href=u})(R.kind==='ev'?'ev.html':'rewards.html');return;}
+  if(k==='redeem')return openSheet();
+  if(k==='confirm'){closeSheet();return render.pin();}
+  if(k==='paid')return finish();
+  if(k==='later'){stack=['detail'];return render.myc();}
+  if(k==='usenow'){stack=['detail'];return render.cd();}
+  if(k==='more'){(window.PCNAV||function(u){location.href=u})('rewards.html');return;}
+  if(k==='earn')return toast('หน้า ภารกิจรับพอยท์ ยังไม่อยู่ใน prototype');
+});
+document.getElementById('dim').onclick=closeSheet;
+if(q.get('v')==='myc'){stack=[];render.myc();}else render.detail();
+})();
+</script></body></html>

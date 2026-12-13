@@ -1,0 +1,26 @@
+.pdest{position:absolute;left:0;right:0;top:42px;bottom:0;z-index:35;background:#fff;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.pdest.on{transform:none}
+.pdest.wnav{z-index:9;transform:none;opacity:0;transition:opacity .18s}
+.pdest.wnav.on{opacity:1}
+.pscr{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.pdest.wnav .pscr{padding-bottom:96px}
+.pimg{position:relative}.pimg img{display:block;width:100%;height:auto}
+.phit{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
+.pbar{flex:none;height:48px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #EEF1F6;background:#fff}
+.pbar b{font-size:17px;font-weight:700;color:#1B1F2A}
+.pbar .pback{width:36px;height:36px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.pph{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 32px 80px;text-align:center;background:#F3F5F9}
+.pphi{width:72px;height:72px;border-radius:20px;background:#D0E4FD;display:flex;align-items:center;justify-content:center}
+.pph b{font-size:19px;color:#003672}.pph p{margin:0;font-size:14px;line-height:20px;color:#5D6B86}
+.ptag{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(20,28,48,.82);color:#FFC700;font-size:11px;font-weight:700;line-height:22px;padding:0 10px;border-radius:11px;pointer-events:none;white-space:nowrap;z-index:2}
+.ptoast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%) translateY(8px);background:rgba(20,28,48,.92);color:#fff;font-size:13px;padding:9px 14px;border-radius:18px;opacity:0;transition:all .2s;z-index:60;pointer-events:none;white-space:nowrap}
+.ptoast.on{opacity:1;transform:translateX(-50%)}
+
+.pdest.wnav .ptag{bottom:104px}
+.pfoot{position:relative;flex:none;background:#fff}
+.pfoot img{display:block;width:100%;height:auto}
+.pfoot::after{content:"";position:absolute;left:8.5%;top:46%;width:13%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0);transition:left .45s cubic-bezier(.2,.8,.2,1)}
+.pfoot.done img{filter:saturate(.4) brightness(1.05);transition:filter .4s}
+.pdot{position:absolute;width:4.36%;aspect-ratio:1;border-radius:50%;background:#0067FF;transform:translate(-50%,-50%) scale(.6);animation:pdot .18s ease-out forwards}
+@keyframes pdot{to{transform:translate(-50%,-50%) scale(1)}}
+.pdest .phit:active{background:rgba(0,0,0,.04)}
