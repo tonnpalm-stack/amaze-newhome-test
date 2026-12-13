@@ -12,4 +12,4 @@ python3 variant_pc2.py                            # -> /home/claude/deploy-pc2 (
 
 ## Publish
 Copy deploy-asis -> repo root, deploy-pc2 -> b/ (tar, exclude .netlify, netlify.toml), commit, push.
-Note: screenshots/preview images (*.png/*.jpg in this folder) are not kept here; page assets are in the built site.
+Note: root-level preview screenshots are not kept; ev/ build images are included.
